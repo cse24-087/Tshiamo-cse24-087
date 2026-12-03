@@ -1,0 +1,58 @@
+@startuml
+skinparam classAttributeIconSize 0
+abstract class Account {
+  - id: long
+  - accountNumber: String
+  - balance: BigDecimal
+  - branch: String
+  + deposit(amount: BigDecimal): void
+  + withdraw(amount: BigDecimal): void
+  + applyMonthlyInterest(): BigDecimal
+  + getBalance(): BigDecimal
+}
+interface InterestBearing {
+  + monthlyInterestRate(): BigDecimal
+}
+class SavingsAccount
+class InvestmentAccount
+class ChequeAccount {
+  - employerName: String
+  - employerAddress: String
+}
+class Customer {
+  - id: long
+  - firstName: String
+  - lastName: String
+  - address: String
+  + addAccount(account: Account): void
+}
+class Transaction {
+  - id: long
+  - type: TransactionType
+  - amount: BigDecimal
+  - createdAt: LocalDateTime
+  - accountId: long
+}
+enum TransactionType { DEPOSIT; WITHDRAWAL; INTEREST }
+class AccountService
+class CustomerService
+class AccountDAO
+class CustomerDAO
+class LoginController
+class AccountController
+class LoginView
+class AccountView
+Account <|-- SavingsAccount
+Account <|-- InvestmentAccount
+Account <|-- ChequeAccount
+InterestBearing <|.. SavingsAccount
+InterestBearing <|.. InvestmentAccount
+Customer "1" *-- "1..*" Account
+Account "1" *-- "0..*" Transaction
+AccountController --> AccountService
+LoginController --> CustomerService
+AccountService --> AccountDAO
+CustomerService --> CustomerDAO
+LoginView --> LoginController
+AccountView --> AccountController
+@enduml

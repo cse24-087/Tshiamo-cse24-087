@@ -1,0 +1,13 @@
+@startuml
+[*] --> Scheduled : monthly cycle begins
+Scheduled --> Calculating : account selected
+Calculating --> Skipped : account is not interest-bearing
+Calculating --> Calculating : validate eligible balance
+Calculating --> Posted : valid rate and amount calculated
+Posted --> Recorded : balance and transaction committed
+Calculating --> Failed : invalid data or persistence error
+Failed --> Scheduled : retry next cycle
+Skipped --> Scheduled : next account
+Recorded --> Scheduled : next account
+Scheduled --> [*] : cycle complete
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+actor Customer
+boundary AccountView
+control AccountController
+control AccountService
+entity Account
+database AccountDAO
+database Database
+Customer -> AccountView: enter account and amount
+Customer -> AccountView: submit deposit
+AccountView -> AccountController: deposit(accountId, amount)
+AccountController -> AccountService: deposit(accountId, amount)
+AccountService -> AccountDAO: load account
+AccountDAO -> Database: SELECT account
+Database --> AccountDAO: account row
+AccountDAO --> AccountService: Account
+AccountService -> Account: deposit(amount)
+AccountService -> AccountDAO: save balance and transaction
+AccountDAO -> Database: transactionally UPDATE account, INSERT transaction
+Database --> AccountDAO: commit
+AccountDAO --> AccountService: success
+AccountService --> AccountController: updated account
+AccountController --> AccountView: show updated balance
+AccountView --> Customer: confirmation
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+actor User
+boundary LoginView
+control LoginController
+control AuthenticationService
+database UserDAO
+entity Database
+User -> LoginView: enter username and password
+User -> LoginView: submit
+LoginView -> LoginController: login(credentials)
+LoginController -> AuthenticationService: authenticate(credentials)
+AuthenticationService -> UserDAO: findByUsername(username)
+UserDAO -> Database: SELECT user by username
+Database --> UserDAO: user and password hash
+UserDAO --> AuthenticationService: user
+AuthenticationService -> AuthenticationService: verify password hash
+alt valid credentials
+  AuthenticationService --> LoginController: authenticated user
+  LoginController --> LoginView: show role dashboard
+  LoginView --> User: dashboard
+else invalid credentials
+  AuthenticationService --> LoginController: authentication failure
+  LoginController --> LoginView: show safe error message
+  LoginView --> User: retry prompt
+end
+@enduml

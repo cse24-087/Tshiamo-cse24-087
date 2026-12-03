@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+actor Customer
+actor Employee
+rectangle "Banking System" {
+  usecase "Register" as Register
+  usecase "Log in" as Login
+  usecase "View accounts" as ViewAccounts
+  usecase "Open account" as OpenAccount
+  usecase "Deposit funds" as Deposit
+  usecase "Withdraw funds" as Withdraw
+  usecase "View transaction history" as History
+  usecase "Validate account rules" as Rules
+  usecase "Review customers and accounts" as Review
+  usecase "Apply monthly interest" as Interest
+}
+Customer -- Register
+Customer -- Login
+Customer -- ViewAccounts
+Customer -- OpenAccount
+Customer -- Deposit
+Customer -- Withdraw
+Customer -- History
+OpenAccount .> Rules : <<include>>
+Withdraw .> Rules : <<include>>
+Employee -- Login
+Employee -- Review
+Employee -- Interest
+@enduml
